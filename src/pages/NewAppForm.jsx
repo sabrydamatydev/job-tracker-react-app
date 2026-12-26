@@ -37,9 +37,8 @@ function NewAppForm() {
     setJobTitle('')
     setPostLink('')
     setStatus('')
-    setTimeout(()=>{
       navigate('/applications')
-    }),2000
+
   }
 
   function StatusSelect({ setStatus }) {
