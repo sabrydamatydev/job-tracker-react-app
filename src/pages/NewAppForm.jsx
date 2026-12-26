@@ -11,11 +11,10 @@ function NewAppForm() {
   const [dateApplied, setDateApllied] = useState("");
   const [followUpDate, setFollowUpDate] = useState("");
   const [applicationNotes, setApplicationNotes] = useState("");
-  const navigation = useNavigation()
   const navigate = useNavigate()
 
   function handleCancel() {
-    navigation.goBack()
+navigate("/applications")
   }
 
   function handleAddNewApplication() {
