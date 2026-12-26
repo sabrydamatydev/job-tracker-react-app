@@ -28,6 +28,7 @@ navigate("/applications")
       link: postLink,
       notes: applicationNotes,
     };
+    if(company === "" || jobTitle === "" ) return;
     setapplications((prev)=> [...prev, newApplication]);
     setCompany('')
     setApplicationNotes('')
@@ -66,7 +67,7 @@ navigate("/applications")
 
   return (
     <section className="w-full px-4 py-3 md:h-screen flex items-center flex-col ">
-      <div
+      <form
         className="md:w-[80%] w-full mt-10 rounded-xl border border-muted/20 shadow-sm flex flex-col py-10
       px-8 bg-surface "
       >
@@ -167,7 +168,7 @@ navigate("/applications")
             Cancel 
           </button>
         </div>
-      </div>
+      </form>
     </section>
   );
 }
