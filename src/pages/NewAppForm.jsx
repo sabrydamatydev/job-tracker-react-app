@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useAppContext } from "../contexts/AppContext";
+import { useNavigate, useNavigation } from "react-router-dom";
 
 function NewAppForm() {
   const { setapplications } = useAppContext();
@@ -10,9 +11,11 @@ function NewAppForm() {
   const [dateApplied, setDateApllied] = useState("");
   const [followUpDate, setFollowUpDate] = useState("");
   const [applicationNotes, setApplicationNotes] = useState("");
+  const navigation = useNavigation()
+  const navigate = useNavigate()
 
-  function test() {
-    return console.log(dateApplied);
+  function handleCancel() {
+    navigation.goBack()
   }
 
   function handleAddNewApplication() {
@@ -34,6 +37,9 @@ function NewAppForm() {
     setJobTitle('')
     setPostLink('')
     setStatus('')
+    setTimeout(()=>{
+      navigate('/applications')
+    }),2000
   }
 
   function StatusSelect({ setStatus }) {
@@ -153,14 +159,14 @@ function NewAppForm() {
         <div className="w-full flex gap-6 p-2 mt-5 items-center">
           <button
           onClick={handleAddNewApplication}
-          className="bg-primary text-surface py-3 px-4 text-lg font-semibold rounded-lg">
+          className="bg-primary text-surface py-3 px-4 text-lg font-semibold rounded-lg cursor-pointer hover:scale-110">
             Save Application
           </button>
           <button
-            onClick={test}
-            className=" py-3 px-4 text-lg font-semibold border border-muted/40 rounded-lg"
+            onClick={handleCancel}
+            className=" py-3 px-4 text-lg font-semibold border border-muted/40 rounded-lg cursor-pointer"
           >
-            Cancel
+            Cancel 
           </button>
         </div>
       </div>
